@@ -46,6 +46,11 @@ export default defineConfig(async () => {
 
   return {
     css: { postcss: { plugins: [tailwindcss()] } },
+    // Bundle the image shim with React before the first browser request.
+    // Late discovery can leave Vite serving a stale JSX runtime during HMR.
+    environments: {
+      client: { optimizeDeps: { include: ['next/image'] } },
+    },
     server: isCodexSeatbeltSandbox
       ? { watch: { useFsEvents: false, usePolling: true } }
       : undefined,
